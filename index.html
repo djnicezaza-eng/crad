@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>Ohana Peek — Mobile Fix V9</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="topbar">
+      <div>กองไพ่: <b id="deckCount">0</b></div>
+      <div>ทิ้ง: <b id="discardCount">0</b></div>
+      <div class="spacer"></div>
+      <button id="btnShuffle" class="btn ghost">สับใหม่</button>
+      <button id="btnSettings" class="btn ghost">ตั้งค่า</button>
+    </div>
+
+    <div class="stage">
+      <div id="deckZone" class="zone deckZone" aria-label="กองไพ่ (ลากเพื่อแอบดู)">
+        <div class="backShow">
+          <img src="back_left.png" class="backPiece left" alt="back left" />
+          <img src="back_right.png" class="backPiece right" alt "back right" />
+        </div>
+        <div class="hint">ลากนิ้วขึ้นเพื่อ “แอบเปิด”</div>
+      </div>
+
+      <div class="zone discardZone">
+        <img id="topCard" class="cardimg" alt="top" />
+        <div id="topLabel" class="muted"></div>
+      </div>
+    </div>
+
+    <div class="bottombar">
+      <button id="btnDraw" class="btn primary">จั่ว (แตะ)</button>
+      <button id="btnUndo" class="btn">Undo</button>
+    </div>
+  </div>
+
+  <img id="sprite_hearts" alt="sprite hearts" style="display:none" />
+  <img id="sprite_spades"  alt="sprite spades"  style="display:none" />
+  <img id="sprite_diamonds"alt="sprite diamonds"style="display:none" />
+  <img id="sprite_clubs"   alt="sprite clubs"   style="display:none" />
+
+  <dialog id="dlg">
+    <form method="dialog" class="dialogCard">
+      <h3>ตั้งค่า Action Map</h3>
+      <p class="muted">คีย์เป็นอันดับ <code>A..K</code> หรือเฉพาะใบ <code>hearts_7</code></p>
+      <textarea id="map" rows="14"></textarea>
+      <div class="row">
+        <button id="saveMap" class="btn primary">บันทึก</button>
+        <button id="closeDlg" class="btn">ปิด</button>
+      </div>
+      <p class="muted small">บันทึกในเครื่อง (localStorage)</p>
+    </form>
+  </dialog>
+
+  <script src="faces_hearts.js"></script>
+  <script src="faces_spades.js"></script>
+  <script src="faces_diamonds.js"></script>
+  <script src="faces_clubs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

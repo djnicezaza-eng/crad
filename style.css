@@ -1,0 +1,36 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#0b1220;color:#eef3ff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;overscroll-behavior:contain}
+#app{min-height:100dvh;display:flex;flex-direction:column}
+.topbar,.bottombar{display:flex;gap:10px;align-items:center;padding:10px 14px;background:#0d1629;border-bottom:1px solid #1f2a44}
+.bottombar{border-top:1px solid #1f2a44;border-bottom:none;margin-top:auto;justify-content:center;gap:12px}
+.topbar .spacer{flex:1}
+.btn{background:#0f1729;border:1px solid #2a3757;color:#e9eef7;border-radius:12px;padding:10px 14px;font-size:16px}
+.btn.primary{background:#1e2b4d}
+.btn.ghost{background:transparent}
+.btn:active{transform:scale(.98)}
+.stage{position:relative;flex:1;display:grid;grid-template-columns:1fr min(28vw,300px);gap:10px;padding:10px}
+.zone{background:#0f1729;border:1px solid #203052;border-radius:16px;position:relative;overflow:hidden}
+.deckZone{display:flex;align-items:center;justify-content:center;touch-action:none}
+.discardZone{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:10px;min-height:30vh}
+.hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#8fb0ff;font-size:12px;opacity:.85}
+.card.big{width:min(88vw,64vh);height:auto;max-height:70vh;aspect-ratio:0.714/1;border-radius:18px;object-fit:contain;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.cardimg{width:100%;height:auto;max-width:calc(min(28vw,300px)*0.95);aspect-ratio:0.714/1;object-fit:contain;background:#0f1729;border:1px solid #2a3757;border-radius:12px}
+.peeker{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,78vh);height:auto;max-height:82vh;aspect-ratio:0.714/1;pointer-events:none;z-index:999;perspective:1400px;touch-action:none}
+.peeker .face{position:absolute;inset:0;border-radius:20px;overflow:hidden;backface-visibility:hidden;transform-style:preserve-3d}
+.peeker .face img{width:100%;height:100%;object-fit:contain;display:block}
+.peeker .back{position:absolute;inset:0;border-radius:20px;overflow:hidden;transform-origin:bottom center;transform:rotateX(0deg);will-change:transform;backface-visibility:hidden;transform-style:preserve-3d;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.peeker .back img{height:100%;object-fit:cover;display:block}
+.muted{color:#a5b6d5;font-size:12px}
+.row{display:flex;gap:8px;margin-top:8px}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dialogCard{background:#0f1729;border:1px solid #203052;border-radius:16px;padding:14px;max-width:800px;width:92vw}
+textarea{width:100%;min-height:280px;background:#0d1424;color:#e9eef7;border:1px solid #2a3757;border-radius:10px;padding:10px}
+img,canvas{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+@media (max-width:900px){ .stage{grid-template-columns:1fr} }
+
+/* back tile preview in deckZone */
+.backShow{position:relative; width:min(88vw,64vh); aspect-ratio:0.714/1; border-radius:18px; overflow:hidden; box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.backPiece{position:absolute; top:0; height:100%}
+.backPiece.left{left:0; width:50%}
+.backPiece.right{right:0; width:50%}
